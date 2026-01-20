@@ -50,9 +50,6 @@ unsloth_compiled_cache/
 # Experiment tracking
 wandb/
 
-# Training data (large files)
-*.jsonl
-
 # Logs
 *.log
 logs/
