@@ -5,7 +5,7 @@ Shows how to make requests to the OpenAI-compatible API.
 
 Usage:
     python -m router.client
-    python -m router.client --query "show me vitamin c serum"
+    python -m router.client --query "show me Sony TV options for PS5 gaming"
 """
 
 import argparse
@@ -49,8 +49,9 @@ def main():
                 {"role": "system", "content": config.ROUTER_SYSTEM_PROMPT},
                 {"role": "user", "content": create_user_message(question, context)}
             ],
-            temperature=0,
-            max_tokens=256
+            temperature=config.TEMPERATURE,
+            max_tokens=256,
+            extra_body=config.OPENAI_EXTRA_BODY,
         )
         return response.choices[0].message.content
 
@@ -66,6 +67,12 @@ def main():
             print(f"   Tool:     {parsed.get('tool')}")
             print(f"   Params:   {parsed.get('parameters')}")
             print(f"   Reason:   {parsed.get('reason')}")
+            print(f"   Screen:   {parsed.get('screen_change')}")
+            print(f"   Hint:     {parsed.get('frontend_hint')}")
+            print(f"   Feature:  {parsed.get('feature_category')}")
+            print(f"   Tab:      {parsed.get('customer_tab')}")
+            print(f"   History:  {parsed.get('history_skus')}")
+            print(f"   Exper.:   {(parsed.get('experience') or {}).get('experience_id')}")
         except json.JSONDecodeError:
             pass
     else:
@@ -91,6 +98,12 @@ def main():
                     print(f"   Tool:     {parsed.get('tool')}")
                     print(f"   Params:   {parsed.get('parameters')}")
                     print(f"   Reason:   {parsed.get('reason')}")
+                    print(f"   Screen:   {parsed.get('screen_change')}")
+                    print(f"   Hint:     {parsed.get('frontend_hint')}")
+                    print(f"   Feature:  {parsed.get('feature_category')}")
+                    print(f"   Tab:      {parsed.get('customer_tab')}")
+                    print(f"   History:  {parsed.get('history_skus')}")
+                    print(f"   Exper.:   {(parsed.get('experience') or {}).get('experience_id')}")
                 except json.JSONDecodeError:
                     print(f"\n📄 Raw response:\n{result}")
 

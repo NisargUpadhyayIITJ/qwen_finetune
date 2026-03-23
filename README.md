@@ -1,6 +1,6 @@
 # Qwen3 Fine-tuning
 
-Fine-tune Qwen3-4B-Instruct for specialized LLM tasks using Unsloth and LoRA.
+Fine-tune Qwen models for specialized LLM tasks using Unsloth and LoRA.
 
 ## Modules
 
@@ -27,6 +27,11 @@ pip install -r requirements.txt
 ```bash
 # Train
 python -m router.train
+
+# Train with explicit dataset files
+python -m router.train \
+  --train-dataset scripts/dataset/output/train.jsonl \
+  --test-dataset scripts/dataset/output/test.jsonl
 
 # Serve
 python -m router.serve
@@ -94,6 +99,12 @@ Both modules share similar configuration in their `config.py`:
 | Batch Size | 32 |
 | Epochs | 5 |
 | Learning Rate | 2e-4 |
+
+Router defaults:
+- Base model: `Qwen/Qwen3.5-9B`
+- Training dataset: `scripts/dataset/output/train.jsonl`
+- Test dataset: `scripts/dataset/output/test.jsonl`
+- OpenAI-compatible inference: `reasoning_effort="low"` and thinking disabled via `chat_template_kwargs.enable_thinking=false`
 
 ## Requirements
 
